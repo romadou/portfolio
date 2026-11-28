@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import {
   contactAvailability,
   contactChannels,
@@ -15,7 +15,9 @@ import {
   contactSuccessMessage,
   contactTitleId,
   contactValidationMessage,
+  contactVerificationMessage,
 } from '@/data/contact'
+import TurnstileWidget, { type TurnstileHandle } from '@/components/features/TurnstileWidget'
 import Section from '@/components/layout/Section'
 import Button from '@/components/ui/Button'
 import { ArrowForwardIcon, CodeIcon, SendIcon, ShareIcon, WarningIcon } from '@/components/ui/Icons'
@@ -33,9 +35,11 @@ const initialFormState: Record<FormField, string> = {
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const apiBaseUrl = (import.meta.env.VITE_API_URL?.trim() ?? '').replace(/\/+$/, '')
 const contactApiUrl = apiBaseUrl ? `${apiBaseUrl}/email` : ''
+const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() ?? ''
 
 export default function Contact() {
   const [formData, setFormData] = useState(initialFormState)
+  const turnstileRef = useRef<TurnstileHandle>(null)
   const [invalidFields, setInvalidFields] = useState<Partial<Record<FormField, boolean>>>({})
   const [warningMessage, setWarningMessage] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -94,6 +98,16 @@ export default function Contact() {
     setIsSubmitting(true)
 
     try {
+      let turnstileToken = ''
+      if (turnstileSiteKey) {
+        try {
+          turnstileToken = (await turnstileRef.current?.execute()) ?? ''
+        } catch {
+          setWarningMessage(contactVerificationMessage)
+          return
+        }
+      }
+
       const response = await fetch(contactApiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -101,6 +115,7 @@ export default function Contact() {
           name: formData.name.trim(),
           email: formData.email.trim(),
           message: formData.message.trim(),
+          turnstileToken,
         }),
       })
 
@@ -115,6 +130,9 @@ export default function Contact() {
       setWarningMessage(contactErrorMessage)
     } finally {
       setIsSubmitting(false)
+      if (turnstileSiteKey) {
+        turnstileRef.current?.reset()
+      }
     }
   }
 
@@ -258,6 +276,10 @@ export default function Contact() {
                   className={cn(getFieldClassName('message'), 'resize-none')}
                 />
               </div>
+
+              {turnstileSiteKey && (
+                <TurnstileWidget ref={turnstileRef} siteKey={turnstileSiteKey} />
+              )}
 
               {warningMessage && (
                 <p
