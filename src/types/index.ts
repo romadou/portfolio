@@ -14,3 +14,11 @@ export interface ResumeOption {
   label: string
   href: string
 }
+
+export interface ContactChannel {
+  label: string
+  handle: string
+  description: string
+  href: string
+  icon: 'linkedin' | 'github'
+}
