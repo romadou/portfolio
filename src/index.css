@@ -16,6 +16,13 @@
   --color-line: rgba(255, 178, 188, 0.2);
   --font-heading: Montserrat, Inter, sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
+  --animate-blink: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
 }
 
 @layer base {
