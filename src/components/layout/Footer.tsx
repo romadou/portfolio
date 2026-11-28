@@ -13,7 +13,7 @@ export default function Footer({ links, brand, iconSrc, text }: FooterProps) {
       <a className="flex shrink-0 rounded-xl no-underline" href="#top" aria-label={brand}>
         <img className="h-7 w-auto object-contain" src={iconSrc} alt="" decoding="async" />
       </a>
-      <p className="m-0 text-center font-mono text-sm leading-[1.4] font-medium text-muted md:text-left">{text}</p>
+      <p className="m-0 text-center text-sm leading-[1.4] font-medium text-muted md:text-left">{text}</p>
       <div className="flex gap-6">
         {links.map((link) => {
           const isExternal = link.href.startsWith('http')
