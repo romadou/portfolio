@@ -1,121 +1,119 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import portrait from './assets/images/portrait.jpg'
 import './App.css'
 
+const skills = ['PYTHON', 'REACT.JS', '.NET', 'ANGULAR', 'AZURE']
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+    <div className="portfolio">
+      <header className="site-header">
+        <a className="wordmark" href="#top" onClick={closeMenu}>
+          ROCÍO MADOU
+        </a>
+        <nav className={`site-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
+          <a className="active" href="#about" onClick={closeMenu}>
+            About
+          </a>
+          <a href="#" onClick={closeMenu}>
+            Projects
+          </a>
+          <a href="#" onClick={closeMenu}>
+            Contact
+          </a>
+        </nav>
+        <a className="resume-link" href="#">
+          Resume
+        </a>
         <button
+          className="menu-toggle"
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
         >
-          Count is {count}
+          <span />
+          <span />
+          <span />
         </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      <div className="hero-background" aria-hidden="true">
+        <div className="hero-grid" />
+        <div className="hero-glow" />
+        <div className="hero-scanline" />
+      </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <main id="top">
+        <section className="hero-section" aria-labelledby="hero-title">
+          <div className="hero-content">
+            <div className="status-pill">
+              <span className="status-dot" />
+              <span>SYSTEM.STATUS = BUILDING</span>
+            </div>
+            <h1 id="hero-title">
+              <span>Complex systems.</span>
+              <span className="title-accent">Thoughtful solutions.</span>
+            </h1>
+            <div className="terminal-card">
+              <p>&gt; Designing robust systems...</p>
+              <p>&gt; Building full-stack applications...</p>
+              <p>&gt; Leading Agile Delivery...</p>
+              <strong>Senior Full-Stack Engineer_</strong>
+            </div>
+            <a className="primary-link" href="#about">
+              A closer look <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div className="portrait-column">
+            <div className="portrait-frame">
+              <img
+                src={portrait}
+                alt="Portrait of Rocío Madou"
+              />
+            </div>
+          </div>
+          <div className="about-copy">
+            <p className="eyebrow">/// BEHIND THE WORK</p>
+            <h2 id="about-title">
+              Engineering reliable systems across the stack<span>.</span>
+            </h2>
+            <p className="biography">
+              With a background in Computer Engineering and 6+ years of experience in software
+              development, I build cloud-based applications that balance solid architecture with
+              practical, user-focused design. My work spans backend services, frontend development,
+              cloud infrastructure, and technical project coordination, with a focus on creating
+              software that is clear, maintainable, and built to evolve. I approach each project as
+              a whole system—understanding the technical foundations while keeping sight of the
+              people and problems it is meant to serve.
+            </p>
+            <ul className="skill-list" aria-label="Technologies">
+              {skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <a className="footer-mark" href="#top">
+          RM.DEV
+        </a>
+        <p>© 2026 Rocío Madou Portfolio.</p>
+        <div className="social-links">
+          <a href="#">LinkedIn</a>
+          <a href="#">GitHub</a>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </footer>
+    </div>
   )
 }
 
