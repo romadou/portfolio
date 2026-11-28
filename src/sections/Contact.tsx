@@ -10,6 +10,7 @@ import {
   contactHeading,
   contactInvalidEmailMessage,
   contactLabel,
+  contactPrivacyPolicyLabel,
   contactSubmitLabel,
   contactSubmittingLabel,
   contactSuccessMessage,
@@ -17,6 +18,7 @@ import {
   contactValidationMessage,
   contactVerificationMessage,
 } from '@/data/contact'
+import PrivacyPolicyModal from '@/components/features/PrivacyPolicyModal'
 import TurnstileWidget, { type TurnstileHandle } from '@/components/features/TurnstileWidget'
 import Section from '@/components/layout/Section'
 import Button from '@/components/ui/Button'
@@ -44,6 +46,7 @@ export default function Contact() {
   const [warningMessage, setWarningMessage] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [privacyOpen, setPrivacyOpen] = useState(false)
 
   const handleFieldChange = (field: FormField, value: string) => {
     setSubmitted(false)
@@ -291,26 +294,38 @@ export default function Contact() {
                 </p>
               )}
 
-              <div className="mt-1 flex flex-wrap items-center gap-4">
-                <Button
-                  variant="solid"
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="self-start px-6 disabled:cursor-not-allowed disabled:opacity-60"
+              <div className="mt-1 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button
+                    variant="solid"
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="self-start px-6 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <span>{isSubmitting ? contactSubmittingLabel : contactSubmitLabel}</span>
+                    <SendIcon className="text-sm" />
+                  </Button>
+                  {submitted && (
+                    <p role="status" className="m-0 font-mono text-xs text-rose">
+                      {contactSuccessMessage}
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPrivacyOpen(true)}
+                  className="ml-auto self-end cursor-pointer border-0 bg-transparent p-0 text-xs text-muted/80 underline decoration-outline-variant/60 underline-offset-2 transition-colors hover:text-rose hover:decoration-rose"
                 >
-                  <span>{isSubmitting ? contactSubmittingLabel : contactSubmitLabel}</span>
-                  <SendIcon className="text-sm" />
-                </Button>
-                {submitted && (
-                  <p role="status" className="m-0 font-mono text-xs text-rose">
-                    {contactSuccessMessage}
-                  </p>
-                )}
+                  {contactPrivacyPolicyLabel}
+                </button>
               </div>
             </form>
           </div>
         </div>
       </div>
+
+      <PrivacyPolicyModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </Section>
   )
 }

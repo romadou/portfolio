@@ -5,7 +5,7 @@ export const contactLabel = '/// GET IN TOUCH'
 export const contactHeading = "Let's build something together."
 export const contactDescription =
   "I'm currently exploring senior engineering opportunities and impactful technical roles. Whether you're a recruiter with an exciting opening, looking to discuss a system architecture challenge, or just want to say hello, I'd love to connect."
-export const contactAvailability = 'Full-Time Roles â€¢ Remote / Hybrid â€¢ Technical Consulting'
+export const contactAvailability = 'Full-Time Roles • Remote / Hybrid • Technical Consulting'
 
 export const contactChannels = [
   {
@@ -53,3 +53,4 @@ export const contactInvalidEmailMessage = 'Please enter a valid email address.'
 export const contactVerificationMessage = 'Please complete the verification check.'
 export const contactErrorMessage = 'Something went wrong while sending your message. Please try again.'
 export const contactSuccessMessage = "Thanks for reaching out! I'll get back to you soon."
+export const contactPrivacyPolicyLabel = 'Privacy Policy'
