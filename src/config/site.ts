@@ -7,8 +7,8 @@ export const brandIconSrc = '/images/rm.dev.svg'
 export const copyrightYear = new Date().getFullYear()
 export const footerText = `© ${copyrightYear} ${siteName} Portfolio.`
 export const resumeOptions = [
-  { lang: 'EN', label: 'English', href: '/documents/Madou_Rocio-CV-v202608-EN.pdf' },
-  { lang: 'ES', label: 'Español', href: '/documents/Madou_Rocio-CV-v202608-ES.pdf' },
+  { lang: 'EN', label: 'English', href: '/documents/Madou_Rocio-CV-v202611-EN.pdf' },
+  { lang: 'ES', label: 'Español', href: '/documents/Madou_Rocio-CV-v202611-ES.pdf' },
 ] as const satisfies readonly ResumeOption[]
 export const navigationLabel = 'Main navigation'
 export const openMenuLabel = 'Open navigation menu'
