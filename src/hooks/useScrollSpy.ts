@@ -21,8 +21,18 @@ export default function useScrollSpy(links: readonly NavLink[]): string | null {
               section.element !== null,
           )
 
+        const isAtBottom =
+          window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24
+
+        if (isAtBottom && sections.length > 0) {
+          setActiveHref(sections.at(-1)?.href ?? null)
+          return
+        }
+
+        const triggerOffset = Math.max(120, window.innerHeight * 0.35)
         const currentSection = sections
-          .filter(({ element }) => element.getBoundingClientRect().top <= 120)
+          .filter(({ element }) => element.getBoundingClientRect().top <= triggerOffset)
           .at(-1)
 
         setActiveHref(currentSection?.href ?? null)
