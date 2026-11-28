@@ -1,42 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
 
-:root {
-  font-family: Inter, 'Segoe UI', sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  color: #e5e2e3;
-  background: #131314;
+@theme {
+  --color-background: #131314;
+  --color-surface: #1b1b1c;
+  --color-surface-raised: #2a2a2b;
+  --color-surface-variant: #353436;
+  --color-surface-lowest: #0e0e0f;
+  --color-outline-variant: #524345;
+  --color-foreground: #e5e2e3;
+  --color-muted: #d7c1c3;
+  --color-rose: #ffb2bc;
+  --color-rose-light: #ffd9dd;
+  --color-on-rose: #551e29;
+  --color-rose-soft: rgba(255, 178, 188, 0.2);
+  --color-line: rgba(255, 178, 188, 0.2);
   --font-heading: Montserrat, Inter, sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
-
-  scroll-behavior: smooth;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  :root {
+    font-family: Inter, 'Segoe UI', sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    scroll-behavior: smooth;
+  }
 
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-}
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+  }
 
-button,
-a {
-  font: inherit;
-}
+  button,
+  a {
+    font: inherit;
+  }
 
-::selection {
-  color: #4c1722;
-  background: #c77b86;
+  ::selection {
+    color: #4c1722;
+    background: #c77b86;
+  }
 }
 
 :focus-visible {
   outline: 2px solid #ffb2bc;
   outline-offset: 4px;
+}
+
+/* Design hairline: 0.5px rose border */
+@utility hairline {
+  border: 0.5px solid var(--color-line);
+}
+
+/* Design glow-effect: soft rose glow on hover only */
+@utility glow-effect {
+  &:hover {
+    box-shadow: 0 0 20px 0 rgba(255, 178, 188, 0.15);
+  }
 }
