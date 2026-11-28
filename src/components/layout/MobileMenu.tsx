@@ -42,8 +42,10 @@ export default function MobileMenu({
           <a
             key={link.href}
             className={cn(
-              'border-b border-transparent text-base text-muted no-underline transition-colors duration-300 hover:text-rose max-md:border-0 max-md:py-[13px]',
-              activeHref === link.href && 'border-rose font-bold text-rose opacity-80',
+              'border-b text-base no-underline transition-colors duration-300 hover:text-rose max-md:border-0 max-md:py-[13px]',
+              activeHref === link.href
+                ? 'border-rose font-bold text-rose opacity-80'
+                : 'border-transparent text-muted',
             )}
             href={link.href}
             onClick={onNavigate}
