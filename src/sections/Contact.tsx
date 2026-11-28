@@ -3,6 +3,7 @@ import {
   contactAvailability,
   contactChannels,
   contactDescription,
+  contactErrorMessage,
   contactFormDescription,
   contactFormFields,
   contactFormHeading,
@@ -10,6 +11,7 @@ import {
   contactInvalidEmailMessage,
   contactLabel,
   contactSubmitLabel,
+  contactSubmittingLabel,
   contactSuccessMessage,
   contactTitleId,
   contactValidationMessage,
@@ -29,11 +31,14 @@ const initialFormState: Record<FormField, string> = {
 }
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const apiBaseUrl = (import.meta.env.VITE_API_URL?.trim() ?? '').replace(/\/+$/, '')
+const contactApiUrl = apiBaseUrl ? `${apiBaseUrl}/email` : ''
 
 export default function Contact() {
   const [formData, setFormData] = useState(initialFormState)
   const [invalidFields, setInvalidFields] = useState<Partial<Record<FormField, boolean>>>({})
   const [warningMessage, setWarningMessage] = useState<string | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
   const handleFieldChange = (field: FormField, value: string) => {
@@ -51,8 +56,9 @@ export default function Contact() {
     }
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (isSubmitting) return
 
     const missingName = !formData.name.trim()
     const missingEmail = !formData.email.trim()
@@ -77,8 +83,39 @@ export default function Contact() {
 
     setInvalidFields({})
     setWarningMessage(null)
-    setSubmitted(true)
-    setFormData(initialFormState)
+    setSubmitted(false)
+
+    if (!contactApiUrl) {
+      console.error('Missing VITE_API_URL environment variable.')
+      setWarningMessage(contactErrorMessage)
+      return
+    }
+
+    setIsSubmitting(true)
+
+    try {
+      const response = await fetch(contactApiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+        }),
+      })
+
+      if (!response.ok) {
+        setWarningMessage(contactErrorMessage)
+        return
+      }
+
+      setSubmitted(true)
+      setFormData(initialFormState)
+    } catch {
+      setWarningMessage(contactErrorMessage)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const getFieldClassName = (field: FormField) =>
@@ -168,6 +205,7 @@ export default function Contact() {
                     name="name"
                     type="text"
                     required
+                    disabled={isSubmitting}
                     aria-invalid={Boolean(invalidFields.name)}
                     autoComplete="name"
                     placeholder={contactFormFields.name.placeholder}
@@ -189,6 +227,7 @@ export default function Contact() {
                     name="email"
                     type="email"
                     required
+                    disabled={isSubmitting}
                     aria-invalid={Boolean(invalidFields.email)}
                     autoComplete="email"
                     placeholder={contactFormFields.email.placeholder}
@@ -211,6 +250,7 @@ export default function Contact() {
                   name="message"
                   rows={3}
                   required
+                  disabled={isSubmitting}
                   aria-invalid={Boolean(invalidFields.message)}
                   placeholder={contactFormFields.message.placeholder}
                   value={formData.message}
@@ -230,8 +270,13 @@ export default function Contact() {
               )}
 
               <div className="mt-1 flex flex-wrap items-center gap-4">
-                <Button variant="solid" type="submit" className="self-start px-6">
-                  <span>{contactSubmitLabel}</span>
+                <Button
+                  variant="solid"
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="self-start px-6 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <span>{isSubmitting ? contactSubmittingLabel : contactSubmitLabel}</span>
                   <SendIcon className="text-sm" />
                 </Button>
                 {submitted && (
