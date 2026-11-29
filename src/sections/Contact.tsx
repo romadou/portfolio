@@ -1,32 +1,16 @@
 import { useRef, useState, type FormEvent } from 'react'
-import {
-  contactAvailability,
-  contactChannels,
-  contactDescription,
-  contactErrorMessage,
-  contactFormDescription,
-  contactFormFields,
-  contactFormHeading,
-  contactHeading,
-  contactInvalidEmailMessage,
-  contactLabel,
-  contactPrivacyPolicyLabel,
-  contactSubmitLabel,
-  contactSubmittingLabel,
-  contactSuccessMessage,
-  contactTitleId,
-  contactValidationMessage,
-  contactVerificationMessage,
-} from '@/data/contact'
+import { contactContent, contactTitleId } from '@/data/contact'
 import PrivacyPolicyModal from '@/components/features/PrivacyPolicyModal'
 import TurnstileWidget, { type TurnstileHandle } from '@/components/features/TurnstileWidget'
 import Section from '@/components/layout/Section'
 import Button from '@/components/ui/Button'
 import { ArrowForwardIcon, CodeIcon, SendIcon, ShareIcon, WarningIcon } from '@/components/ui/Icons'
 import SectionLabel from '@/components/ui/SectionLabel'
+import { useLanguage } from '@/hooks/useLanguage'
 import { cn } from '@/utils/cn'
 
 type FormField = 'name' | 'email' | 'message'
+type WarningType = 'validation' | 'invalidEmail' | 'verification' | 'error'
 
 const initialFormState: Record<FormField, string> = {
   name: '',
@@ -40,13 +24,31 @@ const contactApiUrl = apiBaseUrl ? `${apiBaseUrl}/email` : ''
 const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() ?? ''
 
 export default function Contact() {
+  const { language } = useLanguage()
+  const {
+    label,
+    heading,
+    description,
+    availability,
+    channels,
+    formHeading,
+    formDescription,
+    formFields,
+    submitLabel,
+    submittingLabel,
+    messages,
+    privacyPolicyLabel,
+  } = contactContent[language]
+
   const [formData, setFormData] = useState(initialFormState)
   const turnstileRef = useRef<TurnstileHandle>(null)
   const [invalidFields, setInvalidFields] = useState<Partial<Record<FormField, boolean>>>({})
-  const [warningMessage, setWarningMessage] = useState<string | null>(null)
+  const [warningType, setWarningType] = useState<WarningType | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [privacyOpen, setPrivacyOpen] = useState(false)
+
+  const warningMessage = warningType ? messages[warningType] : null
 
   const handleFieldChange = (field: FormField, value: string) => {
     setSubmitted(false)
@@ -56,7 +58,7 @@ export default function Contact() {
         const next = { ...prev }
         delete next[field]
         if (Object.keys(next).length === 0) {
-          setWarningMessage(null)
+          setWarningType(null)
         }
         return next
       })
@@ -80,21 +82,19 @@ export default function Contact() {
     if (Object.keys(nextInvalid).length > 0) {
       setSubmitted(false)
       setInvalidFields(nextInvalid)
-      setWarningMessage(
-        missingName || missingEmail || missingMessage
-          ? contactValidationMessage
-          : contactInvalidEmailMessage,
+      setWarningType(
+        missingName || missingEmail || missingMessage ? 'validation' : 'invalidEmail',
       )
       return
     }
 
     setInvalidFields({})
-    setWarningMessage(null)
+    setWarningType(null)
     setSubmitted(false)
 
     if (!contactApiUrl) {
       console.error('Missing VITE_API_URL environment variable.')
-      setWarningMessage(contactErrorMessage)
+      setWarningType('error')
       return
     }
 
@@ -106,7 +106,7 @@ export default function Contact() {
         try {
           turnstileToken = (await turnstileRef.current?.execute()) ?? ''
         } catch {
-          setWarningMessage(contactVerificationMessage)
+          setWarningType('verification')
           return
         }
       }
@@ -123,14 +123,14 @@ export default function Contact() {
       })
 
       if (!response.ok) {
-        setWarningMessage(contactErrorMessage)
+        setWarningType('error')
         return
       }
 
       setSubmitted(true)
       setFormData(initialFormState)
     } catch {
-      setWarningMessage(contactErrorMessage)
+      setWarningType('error')
     } finally {
       setIsSubmitting(false)
       if (turnstileSiteKey) {
@@ -156,26 +156,26 @@ export default function Contact() {
       <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
         <div className="flex flex-col justify-between md:col-span-5">
           <div className="mb-5">
-            <SectionLabel>{contactLabel}</SectionLabel>
+            <SectionLabel>{label}</SectionLabel>
             <h2
               id={contactTitleId}
               className="mb-4 mt-0 font-heading text-2xl leading-[1.2] font-semibold text-foreground md:text-[32px] md:tracking-[-0.01em]"
             >
-              {contactHeading}
+              {heading}
             </h2>
             <p className="mb-4 mt-0 text-sm leading-relaxed text-muted md:text-base">
-              {contactDescription}
+              {description}
             </p>
             <div className="hairline inline-flex items-center gap-2 rounded-xl border border-rose/30 bg-surface-variant/30 px-3 py-1 backdrop-blur-sm">
               <span className="size-2 shrink-0 animate-pulse rounded-full bg-rose" aria-hidden="true" />
               <span className="font-mono text-xs leading-[1.4] font-medium text-rose">
-                {contactAvailability}
+                {availability}
               </span>
             </div>
           </div>
 
           <div className="flex flex-col gap-3">
-            {contactChannels.map((channel) => (
+            {channels.map((channel) => (
               <a
                 key={channel.label}
                 href={channel.href}
@@ -208,28 +208,28 @@ export default function Contact() {
         <div className="md:col-span-7 md:pl-12">
           <div className="hairline rounded-sm border border-outline-variant/30 bg-background/60 p-6 backdrop-blur-md">
             <h3 className="mb-1 mt-0 font-heading text-xl leading-[1.2] font-semibold text-foreground md:text-2xl md:tracking-[-0.01em]">
-              {contactFormHeading}
+              {formHeading}
             </h3>
-            <p className="mb-5 mt-0 text-sm text-muted">{contactFormDescription}</p>
+            <p className="mb-5 mt-0 text-sm text-muted">{formDescription}</p>
 
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
               <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
                 <div>
                   <label
-                    htmlFor={contactFormFields.name.id}
+                    htmlFor={formFields.name.id}
                     className="mb-1.5 block font-mono text-xs font-medium text-rose"
                   >
-                    {contactFormFields.name.label}
+                    {formFields.name.label}
                   </label>
                   <input
-                    id={contactFormFields.name.id}
+                    id={formFields.name.id}
                     name="name"
                     type="text"
                     required
                     disabled={isSubmitting}
                     aria-invalid={Boolean(invalidFields.name)}
                     autoComplete="name"
-                    placeholder={contactFormFields.name.placeholder}
+                    placeholder={formFields.name.placeholder}
                     value={formData.name}
                     onChange={(event) => handleFieldChange('name', event.target.value)}
                     className={getFieldClassName('name')}
@@ -238,20 +238,20 @@ export default function Contact() {
 
                 <div>
                   <label
-                    htmlFor={contactFormFields.email.id}
+                    htmlFor={formFields.email.id}
                     className="mb-1.5 block font-mono text-xs font-medium text-rose"
                   >
-                    {contactFormFields.email.label}
+                    {formFields.email.label}
                   </label>
                   <input
-                    id={contactFormFields.email.id}
+                    id={formFields.email.id}
                     name="email"
                     type="email"
                     required
                     disabled={isSubmitting}
                     aria-invalid={Boolean(invalidFields.email)}
                     autoComplete="email"
-                    placeholder={contactFormFields.email.placeholder}
+                    placeholder={formFields.email.placeholder}
                     value={formData.email}
                     onChange={(event) => handleFieldChange('email', event.target.value)}
                     className={getFieldClassName('email')}
@@ -261,19 +261,19 @@ export default function Contact() {
 
               <div>
                 <label
-                  htmlFor={contactFormFields.message.id}
+                  htmlFor={formFields.message.id}
                   className="mb-1.5 block font-mono text-xs font-medium text-rose"
                 >
-                  {contactFormFields.message.label}
+                  {formFields.message.label}
                 </label>
                 <textarea
-                  id={contactFormFields.message.id}
+                  id={formFields.message.id}
                   name="message"
                   rows={3}
                   required
                   disabled={isSubmitting}
                   aria-invalid={Boolean(invalidFields.message)}
-                  placeholder={contactFormFields.message.placeholder}
+                  placeholder={formFields.message.placeholder}
                   value={formData.message}
                   onChange={(event) => handleFieldChange('message', event.target.value)}
                   className={cn(getFieldClassName('message'), 'resize-none')}
@@ -302,12 +302,12 @@ export default function Contact() {
                     disabled={isSubmitting}
                     className="self-start px-6 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <span>{isSubmitting ? contactSubmittingLabel : contactSubmitLabel}</span>
+                    <span>{isSubmitting ? submittingLabel : submitLabel}</span>
                     <SendIcon className="text-sm" />
                   </Button>
                   {submitted && (
                     <p role="status" className="m-0 font-mono text-xs text-rose">
-                      {contactSuccessMessage}
+                      {messages.success}
                     </p>
                   )}
                 </div>
@@ -317,7 +317,7 @@ export default function Contact() {
                   onClick={() => setPrivacyOpen(true)}
                   className="ml-auto self-end cursor-pointer border-0 bg-transparent p-0 text-xs text-muted/80 underline decoration-outline-variant/60 underline-offset-2 transition-colors hover:text-rose hover:decoration-rose"
                 >
-                  {contactPrivacyPolicyLabel}
+                  {privacyPolicyLabel}
                 </button>
               </div>
             </form>

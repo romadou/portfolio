@@ -23,7 +23,7 @@ export const heroContent: Localized<HeroContent> = {
     buttonText: 'A closer look',
   },
   es: {
-    status: 'SYSTEM.STATUS = EN_CONSTRUCCIÓN',
+    status: 'SISTEMA.ESTADO = EN_CONSTRUCCIÓN',
     titleLines: ['Sistemas complejos.', 'Soluciones precisas.'],
     terminalLines: [
       '> Diseñando sistemas robustos...',

@@ -1,13 +1,8 @@
 import { useEffect, useId } from 'react'
 import { CloseIcon } from '@/components/ui/Icons'
 import SectionLabel from '@/components/ui/SectionLabel'
-import {
-  privacyPolicyCloseLabel,
-  privacyPolicyLabel,
-  privacyPolicyLastUpdated,
-  privacyPolicySections,
-  privacyPolicyTitle,
-} from '@/data/privacy'
+import { privacyPolicyContent } from '@/data/privacy'
+import { useLanguage } from '@/hooks/useLanguage'
 
 interface PrivacyPolicyModalProps {
   open: boolean
@@ -16,6 +11,8 @@ interface PrivacyPolicyModalProps {
 
 export default function PrivacyPolicyModal({ open, onClose }: PrivacyPolicyModalProps) {
   const titleId = useId()
+  const { language } = useLanguage()
+  const { title, label, lastUpdated, closeLabel, sections } = privacyPolicyContent[language]
 
   useEffect(() => {
     if (!open) return
@@ -53,19 +50,19 @@ export default function PrivacyPolicyModal({ open, onClose }: PrivacyPolicyModal
       >
         <div className="flex items-start justify-between gap-4 border-b border-outline-variant/20 px-6 py-5">
           <div>
-            <SectionLabel>{privacyPolicyLabel}</SectionLabel>
+            <SectionLabel>{label}</SectionLabel>
             <h2
               id={titleId}
               className="m-0 font-heading text-xl leading-[1.2] font-semibold text-foreground md:text-2xl"
             >
-              {privacyPolicyTitle}
+              {title}
             </h2>
-            <p className="mb-0 mt-1 font-mono text-xs text-muted">{privacyPolicyLastUpdated}</p>
+            <p className="mb-0 mt-1 font-mono text-xs text-muted">{lastUpdated}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label={privacyPolicyCloseLabel}
+            aria-label={closeLabel}
             className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xs border border-outline-variant/30 bg-surface-raised/60 text-muted transition-colors hover:border-rose/50 hover:text-rose"
           >
             <CloseIcon className="size-5" />
@@ -73,7 +70,7 @@ export default function PrivacyPolicyModal({ open, onClose }: PrivacyPolicyModal
         </div>
 
         <div className="flex flex-col gap-5 overflow-y-auto px-6 py-5">
-          {privacyPolicySections.map((section) => (
+          {sections.map((section) => (
             <section key={section.title} className="flex flex-col gap-1.5">
               <h3 className="m-0 font-mono text-xs font-semibold tracking-wide text-rose uppercase">
                 {section.title}
