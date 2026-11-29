@@ -1,5 +1,6 @@
 import LanguageSwitcher from '@/components/features/LanguageSwitcher'
-import { languageSwitcherLabel } from '@/config/site'
+import { siteLabels } from '@/config/site'
+import { useLanguage } from '@/hooks/useLanguage'
 import type { NavLink } from '@/types'
 import { cn } from '@/utils/cn'
 
@@ -18,6 +19,9 @@ export default function MobileMenu({
   onNavigate,
   ariaLabel,
 }: MobileMenuProps) {
+  const { language } = useLanguage()
+  const { comingSoonLabel, languageSwitcherLabel } = siteLabels[language]
+
   return (
     <nav
       className={cn(
@@ -33,7 +37,7 @@ export default function MobileMenu({
               key={link.label}
               className="cursor-not-allowed border-b border-transparent text-base text-muted/45 select-none max-md:border-0 max-md:py-[13px]"
               aria-disabled="true"
-              title="Coming soon"
+              title={comingSoonLabel}
             >
               {link.label}
             </span>

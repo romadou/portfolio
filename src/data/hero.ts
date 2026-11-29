@@ -1,10 +1,36 @@
-export const heroStatus = 'SYSTEM.STATUS = BUILDING'
+import type { Localized } from '@/types'
+
+export interface HeroContent {
+  status: string
+  titleLines: readonly string[]
+  terminalLines: readonly string[]
+  terminalFinalText: string
+  buttonText: string
+}
+
 export const heroTitleId = 'hero-title'
-export const heroTitleLines = ['Complex systems.', 'Thoughtful solutions.'] as const
-export const terminalLines = [
-  '> Designing robust systems...',
-  '> Building full-stack applications...',
-  '> Leading Agile Delivery...',
-] as const
-export const terminalFinalText = 'Senior Full-Stack Engineer_'
-export const heroButtonText = 'A closer look'
+
+export const heroContent: Localized<HeroContent> = {
+  en: {
+    status: 'SYSTEM.STATUS = BUILDING',
+    titleLines: ['Complex systems.', 'Thoughtful solutions.'],
+    terminalLines: [
+      '> Designing robust systems...',
+      '> Building full-stack applications...',
+      '> Leading Agile Delivery...',
+    ],
+    terminalFinalText: 'Senior Full-Stack Engineer_',
+    buttonText: 'A closer look',
+  },
+  es: {
+    status: 'SYSTEM.STATUS = EN_CONSTRUCCIÓN',
+    titleLines: ['Sistemas complejos.', 'Soluciones precisas.'],
+    terminalLines: [
+      '> Diseñando sistemas robustos...',
+      '> Desarrollando aplicaciones full-stack...',
+      '> Liderando entregas ágiles...',
+    ],
+    terminalFinalText: 'Ingeniera Full-Stack Senior_',
+    buttonText: 'Más detalle',
+  },
+}
