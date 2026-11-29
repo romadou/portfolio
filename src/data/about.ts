@@ -21,10 +21,10 @@ export const aboutContent: Localized<AboutContent> = {
   },
   es: {
     label: '/// DETRÁS DEL TRABAJO',
-    heading: 'Construyendo sistemas confiables en todo el stack',
+    heading: 'Creando sistemas confiables en todo el stack',
     headingAccent: '.',
     biography:
-      'Con un título en Ingeniería en Computación y más de 6 años de experiencia en desarrollo de software, creo aplicaciones en la nube que equilibran una arquitectura sólida con un diseño práctico centrado en las personas. Mi trabajo abarca servicios backend, desarrollo frontend, infraestructura cloud y coordinación técnica de proyectos, con foco en entregar software claro, mantenible y preparado para evolucionar. Abordo cada proyecto como un sistema integral: entendiendo sus fundamentos técnicos sin perder de vista a las personas y los problemas que busca resolver.',
+      'Con un título en Ingeniería en Computación y más de 6 años de experiencia en desarrollo de software, construyo aplicaciones en la nube que equilibran una arquitectura sólida con un diseño práctico centrado en las personas. Mi trabajo abarca servicios backend, desarrollo frontend, infraestructura cloud y coordinación técnica de proyectos, con foco en entregar software claro, mantenible y preparado para evolucionar. Abordo cada proyecto como un sistema integral: entendiendo sus fundamentos técnicos sin perder de vista a las personas y los problemas que busca resolver.',
     portraitAlt: 'Retrato de Rocío Madou',
   },
 }
