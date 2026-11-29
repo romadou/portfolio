@@ -16,7 +16,8 @@ varying vec2 v_texCoord;
 
 float grid(vec2 uv, float res) {
   vec2 cell = fract(uv * res);
-  vec2 line = step(0.98, cell);
+  vec2 edge = abs(cell - 0.5);
+  vec2 line = smoothstep(0.47, 0.495, edge);
   return max(line.x, line.y);
 }
 

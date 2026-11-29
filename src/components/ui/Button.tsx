@@ -21,10 +21,10 @@ export type ButtonProps = LinkButtonProps | NativeButtonProps
 
 function getButtonClassName(variant: BaseProps['variant'], className?: string) {
   return cn(
-    'glow-effect inline-flex cursor-pointer items-center justify-center gap-2 rounded-xs font-mono text-sm leading-[1.4] font-medium no-underline transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose',
+    'glow-effect inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-mono text-sm leading-[1.4] font-medium no-underline transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose',
     variant === 'solid'
-      ? 'bg-rose px-8 py-3 text-on-rose hover:bg-rose-light'
-      : 'border border-rose/50 bg-transparent px-4 py-2 text-rose hover:bg-rose/10 max-md:px-3 max-md:py-2 max-md:text-[11px]',
+      ? 'bg-rose px-7 py-3 text-on-rose shadow-[0_8px_24px_rgba(255,178,188,0.2)] hover:-translate-y-0.5 hover:bg-rose-light'
+      : 'border border-rose/45 bg-rose/5 px-4 py-1.5 text-rose hover:border-rose/70 hover:bg-rose/15 max-md:px-3 max-md:py-1.5 max-md:text-[11px]',
     className,
   )
 }

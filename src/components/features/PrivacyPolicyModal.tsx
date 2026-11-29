@@ -46,14 +46,14 @@ export default function PrivacyPolicyModal({ open, onClose }: PrivacyPolicyModal
         aria-modal="true"
         aria-labelledby={titleId}
         onClick={(event) => event.stopPropagation()}
-        className="hairline relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-sm border border-outline-variant/30 bg-surface-lowest shadow-2xl"
+        className="surface-card relative flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-surface-lowest/95 shadow-2xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-outline-variant/20 px-6 py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-outline-variant/25 px-6 py-5">
           <div>
             <SectionLabel>{label}</SectionLabel>
             <h2
               id={titleId}
-              className="m-0 font-heading text-xl leading-[1.2] font-semibold text-foreground md:text-2xl"
+              className="m-0 font-heading text-xl leading-[1.2] font-semibold tracking-[-0.01em] text-foreground md:text-2xl"
             >
               {title}
             </h2>
@@ -63,7 +63,7 @@ export default function PrivacyPolicyModal({ open, onClose }: PrivacyPolicyModal
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xs border border-outline-variant/30 bg-surface-raised/60 text-muted transition-colors hover:border-rose/50 hover:text-rose"
+            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-outline-variant/35 bg-surface-raised/60 text-muted transition-colors hover:border-rose/50 hover:text-rose"
           >
             <CloseIcon className="size-5" />
           </button>

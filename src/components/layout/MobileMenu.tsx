@@ -25,7 +25,7 @@ export default function MobileMenu({
   return (
     <nav
       className={cn(
-        'flex items-center gap-8 max-md:absolute max-md:inset-x-0 max-md:top-full max-md:flex-col max-md:items-stretch max-md:gap-0 max-md:border-b max-md:border-line max-md:bg-background/97 max-md:px-4 max-md:pb-4 max-md:pt-2',
+        'flex items-center gap-7 max-md:surface-card max-md:absolute max-md:inset-x-0 max-md:top-[calc(100%+8px)] max-md:flex-col max-md:items-stretch max-md:gap-1 max-md:rounded-2xl max-md:bg-surface-lowest/95 max-md:p-4',
         isOpen ? 'max-md:flex' : 'max-md:hidden',
       )}
       aria-label={ariaLabel}
@@ -35,7 +35,7 @@ export default function MobileMenu({
           return (
             <span
               key={link.label}
-              className="cursor-not-allowed border-b border-transparent text-base text-muted/45 select-none max-md:border-0 max-md:py-[13px]"
+              className="cursor-not-allowed text-sm text-muted/45 select-none max-md:py-2.5"
               aria-disabled="true"
               title={comingSoonLabel}
             >
@@ -44,14 +44,17 @@ export default function MobileMenu({
           )
         }
 
+        const isActive = activeHref === link.href
+
         return (
           <a
             key={link.href}
+            aria-current={isActive ? 'location' : undefined}
             className={cn(
-              'border-b text-base no-underline transition-colors duration-300 hover:text-rose max-md:border-0 max-md:py-[13px]',
-              activeHref === link.href
-                ? 'border-rose font-bold text-rose opacity-80'
-                : 'border-transparent text-muted',
+              'relative py-1 text-sm font-medium no-underline transition-colors duration-200 hover:text-rose max-md:rounded-xl max-md:px-3 max-md:py-2.5',
+              isActive
+                ? 'text-rose max-md:bg-rose/10'
+                : 'text-muted',
             )}
             href={link.href}
             onClick={onNavigate}
@@ -60,7 +63,7 @@ export default function MobileMenu({
           </a>
         )
       })}
-      <div className="mt-1 hidden items-center justify-between border-t border-outline-variant/20 pt-3 max-md:flex">
+      <div className="mt-1 hidden items-center justify-between border-t border-outline-variant/25 px-1 pt-3 max-md:flex">
         <span className="font-mono text-xs text-muted">{languageSwitcherLabel}</span>
         <LanguageSwitcher onSelect={onNavigate} />
       </div>

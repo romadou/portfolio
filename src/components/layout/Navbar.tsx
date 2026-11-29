@@ -47,65 +47,67 @@ export default function Navbar({ links, brand, resumeText }: NavbarProps) {
   }, [resumeOpen])
 
   return (
-    <header className="fixed left-0 top-0 z-50 flex w-full items-center justify-between border-b border-outline-variant/20 bg-background/80 px-4 py-4 backdrop-blur-md md:px-16">
-      <a
-        className="whitespace-nowrap font-heading text-2xl leading-[1.2] font-semibold tracking-tighter text-rose no-underline md:text-[32px]"
-        href="#top"
-        onClick={closeMenu}
-      >
-        {brand}
-      </a>
-      <MobileMenu
-        links={links}
-        isOpen={menuOpen}
-        activeHref={activeHref}
-        onNavigate={closeMenu}
-        ariaLabel={navigationLabel}
-      />
-      <div className="flex items-center gap-3 max-md:ml-auto">
-        <LanguageSwitcher className="max-md:hidden" />
-        <div ref={resumeRef} className="relative">
-          <Button
-            variant="outline"
-            aria-haspopup="menu"
-            aria-expanded={resumeOpen}
-            aria-label={resumeMenuLabel}
-            onClick={() => setResumeOpen((open) => !open)}
-          >
-            {resumeText}
-          </Button>
-          {resumeOpen && (
-            <div
-              role="menu"
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-3 md:px-8 md:pt-4">
+      <div className="surface-card pointer-events-auto relative mx-auto flex w-full max-w-5xl items-center justify-between rounded-xl px-4 py-2.5 md:px-6 md:py-2.5">
+        <a
+          className="whitespace-nowrap font-heading text-2xl leading-[1.2] font-semibold tracking-tighter text-rose no-underline md:text-[32px]"
+          href="#top"
+          onClick={closeMenu}
+        >
+          {brand}
+        </a>
+        <MobileMenu
+          links={links}
+          isOpen={menuOpen}
+          activeHref={activeHref}
+          onNavigate={closeMenu}
+          ariaLabel={navigationLabel}
+        />
+        <div className="flex items-center gap-2.5 max-md:ml-auto">
+          <LanguageSwitcher className="max-md:hidden" />
+          <div ref={resumeRef} className="relative">
+            <Button
+              variant="outline"
+              aria-haspopup="menu"
+              aria-expanded={resumeOpen}
               aria-label={resumeMenuLabel}
-              className="hairline absolute right-0 top-[calc(100%)] min-w-[148px] rounded-sm bg-surface-lowest/95 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md"
+              onClick={() => setResumeOpen((open) => !open)}
             >
-              {resumeOptions[language].map((option) => (
-                <a
-                  key={option.lang}
-                  role="menuitem"
-                  href={option.href}
-                  download
-                  onClick={() => setResumeOpen(false)}
-                  className="flex items-center justify-between gap-3 rounded-xs px-3 py-2 font-mono text-xs text-muted no-underline transition-colors hover:bg-rose/10 hover:text-rose"
-                >
-                  <span>{option.label}</span>
-                  <span className="text-[10px] font-semibold text-rose">{option.lang}</span>
-                </a>
-              ))}
-            </div>
-          )}
+              {resumeText}
+            </Button>
+            {resumeOpen && (
+              <div
+                role="menu"
+                aria-label={resumeMenuLabel}
+                className="surface-card absolute right-0 top-[calc(100%+8px)] min-w-[156px] rounded-xl bg-surface-lowest/95 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.5)]"
+              >
+                {resumeOptions[language].map((option) => (
+                  <a
+                    key={option.lang}
+                    role="menuitem"
+                    href={option.href}
+                    download
+                    onClick={() => setResumeOpen(false)}
+                    className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 font-mono text-xs text-muted no-underline transition-colors hover:bg-rose/10 hover:text-rose"
+                  >
+                    <span>{option.label}</span>
+                    <span className="text-[10px] font-semibold text-rose">{option.lang}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
+        <button
+          className="-mr-1 hidden size-9 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-rose transition-colors hover:bg-rose/10 max-md:ml-1 max-md:flex"
+          type="button"
+          aria-label={menuOpen ? closeMenuLabel : openMenuLabel}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <CloseIcon /> : <MenuIcon />}
+        </button>
       </div>
-      <button
-        className="-my-2 -mr-2 hidden size-10 cursor-pointer items-center justify-center border-0 bg-transparent text-rose max-md:ml-1 max-md:flex"
-        type="button"
-        aria-label={menuOpen ? closeMenuLabel : openMenuLabel}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        {menuOpen ? <CloseIcon /> : <MenuIcon />}
-      </button>
     </header>
   )
 }

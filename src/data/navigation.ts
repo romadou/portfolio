@@ -12,7 +12,7 @@ export const navigationContent: Localized<NavigationContent> = {
       { label: 'Projects', href: '#projects', disabled: true },
       { label: 'Contact', href: '#contact' },
     ],
-    resumeLabel: 'Resume',
+    resumeLabel: 'CV',
   },
   es: {
     links: [

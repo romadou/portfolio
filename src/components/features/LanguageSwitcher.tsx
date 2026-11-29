@@ -66,8 +66,8 @@ export default function LanguageSwitcher({ className, onSelect }: LanguageSwitch
         aria-label={`${languageSwitcherLabel}: ${activeOption.label}`}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
-          'inline-flex cursor-pointer items-center gap-1 rounded-xs border-0 bg-transparent px-2 py-1.5 font-mono text-xs font-medium tracking-wide transition-colors duration-200 hover:text-rose',
-          open ? 'text-rose' : 'text-muted',
+          'inline-flex cursor-pointer items-center gap-1 rounded-lg border-0 bg-transparent px-2.5 py-1.5 font-mono text-xs font-medium tracking-wide transition-colors duration-200 hover:bg-rose/10 hover:text-rose',
+          open ? 'bg-rose/10 text-rose' : 'text-muted',
         )}
       >
         <span>{activeOption.shortLabel}</span>
@@ -78,7 +78,7 @@ export default function LanguageSwitcher({ className, onSelect }: LanguageSwitch
         <div
           role="menu"
           aria-label={languageSwitcherLabel}
-          className="hairline absolute right-0 top-[calc(100%+4px)] min-w-[148px] rounded-sm bg-surface-lowest/95 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md"
+          className="surface-card absolute right-0 top-[calc(100%+8px)] min-w-[152px] rounded-xl bg-surface-lowest/95 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.5)]"
         >
           {languageOptions.map((option) => {
             const isActive = language === option.code
@@ -90,7 +90,7 @@ export default function LanguageSwitcher({ className, onSelect }: LanguageSwitch
                 aria-checked={isActive}
                 onClick={() => handleSelect(option.code)}
                 className={cn(
-                  'flex w-full cursor-pointer items-center justify-between gap-3 rounded-xs border-0 px-3 py-2 text-left font-mono text-xs transition-colors',
+                  'flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border-0 px-3 py-2 text-left font-mono text-xs transition-colors',
                   isActive
                     ? 'bg-rose/15 font-semibold text-rose'
                     : 'bg-transparent text-muted hover:bg-rose/10 hover:text-rose',
