@@ -9,6 +9,7 @@ import {
   resumeOptions,
 } from '@/config/site'
 import Button from '@/components/ui/Button'
+import LanguageSwitcher from '@/components/features/LanguageSwitcher'
 import MobileMenu from '@/components/layout/MobileMenu'
 import useScrollSpy from '@/hooks/useScrollSpy'
 
@@ -64,37 +65,40 @@ export default function Navbar({ links, brand, resumeText }: NavbarProps) {
         onNavigate={closeMenu}
         ariaLabel={navigationLabel}
       />
-      <div ref={resumeRef} className="relative max-md:ml-auto">
-        <Button
-          variant="outline"
-          aria-haspopup="menu"
-          aria-expanded={resumeOpen}
-          aria-label={resumeMenuLabel}
-          onClick={() => setResumeOpen((open) => !open)}
-        >
-          {resumeText}
-        </Button>
-        {resumeOpen && (
-          <div
-            role="menu"
+      <div className="flex items-center gap-3 max-md:ml-auto">
+        <LanguageSwitcher className="max-md:hidden" />
+        <div ref={resumeRef} className="relative">
+          <Button
+            variant="outline"
+            aria-haspopup="menu"
+            aria-expanded={resumeOpen}
             aria-label={resumeMenuLabel}
-            className="hairline absolute right-0 top-[calc(100%)] min-w-[148px] rounded-sm bg-surface-lowest/95 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            onClick={() => setResumeOpen((open) => !open)}
           >
-            {resumeOptions.map((option) => (
-              <a
-                key={option.lang}
-                role="menuitem"
-                href={option.href}
-                download
-                onClick={() => setResumeOpen(false)}
-                className="flex items-center justify-between gap-3 rounded-xs px-3 py-2 font-mono text-xs text-muted no-underline transition-colors hover:bg-rose/10 hover:text-rose"
-              >
-                <span>{option.label}</span>
-                <span className="text-[10px] font-semibold text-rose">{option.lang}</span>
-              </a>
-            ))}
-          </div>
-        )}
+            {resumeText}
+          </Button>
+          {resumeOpen && (
+            <div
+              role="menu"
+              aria-label={resumeMenuLabel}
+              className="hairline absolute right-0 top-[calc(100%)] min-w-[148px] rounded-sm bg-surface-lowest/95 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            >
+              {resumeOptions.map((option) => (
+                <a
+                  key={option.lang}
+                  role="menuitem"
+                  href={option.href}
+                  download
+                  onClick={() => setResumeOpen(false)}
+                  className="flex items-center justify-between gap-3 rounded-xs px-3 py-2 font-mono text-xs text-muted no-underline transition-colors hover:bg-rose/10 hover:text-rose"
+                >
+                  <span>{option.label}</span>
+                  <span className="text-[10px] font-semibold text-rose">{option.lang}</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
       <button
         className="-my-2 -mr-2 hidden size-10 cursor-pointer items-center justify-center border-0 bg-transparent text-rose max-md:ml-1 max-md:flex"
