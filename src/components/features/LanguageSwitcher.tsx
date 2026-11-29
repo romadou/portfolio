@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronDownIcon } from '@/components/ui/Icons'
-import { languageSwitcherLabel } from '@/config/site'
+import { siteLabels } from '@/config/site'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { Language } from '@/types'
 import { cn } from '@/utils/cn'
@@ -23,6 +23,7 @@ interface LanguageSwitcherProps {
 
 export default function LanguageSwitcher({ className, onSelect }: LanguageSwitcherProps) {
   const { language, setLanguage } = useLanguage()
+  const { languageSwitcherLabel } = siteLabels[language]
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const activeOption = languageOptions.find((option) => option.code === language) ?? languageOptions[0]

@@ -1,16 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { CloseIcon, MenuIcon } from '@/components/ui/Icons'
 import type { NavLink } from '@/types'
-import {
-  closeMenuLabel,
-  navigationLabel,
-  openMenuLabel,
-  resumeMenuLabel,
-  resumeOptions,
-} from '@/config/site'
+import { resumeOptions, siteLabels } from '@/config/site'
 import Button from '@/components/ui/Button'
 import LanguageSwitcher from '@/components/features/LanguageSwitcher'
 import MobileMenu from '@/components/layout/MobileMenu'
+import { useLanguage } from '@/hooks/useLanguage'
 import useScrollSpy from '@/hooks/useScrollSpy'
 
 interface NavbarProps {
@@ -20,6 +15,8 @@ interface NavbarProps {
 }
 
 export default function Navbar({ links, brand, resumeText }: NavbarProps) {
+  const { language } = useLanguage()
+  const { closeMenuLabel, navigationLabel, openMenuLabel, resumeMenuLabel } = siteLabels[language]
   const [menuOpen, setMenuOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const resumeRef = useRef<HTMLDivElement>(null)
@@ -83,7 +80,7 @@ export default function Navbar({ links, brand, resumeText }: NavbarProps) {
               aria-label={resumeMenuLabel}
               className="hairline absolute right-0 top-[calc(100%)] min-w-[148px] rounded-sm bg-surface-lowest/95 p-1 shadow-[0_8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md"
             >
-              {resumeOptions.map((option) => (
+              {resumeOptions[language].map((option) => (
                 <a
                   key={option.lang}
                   role="menuitem"
