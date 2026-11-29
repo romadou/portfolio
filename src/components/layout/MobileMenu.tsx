@@ -1,3 +1,5 @@
+import LanguageSwitcher from '@/components/features/LanguageSwitcher'
+import { languageSwitcherLabel } from '@/config/site'
 import type { NavLink } from '@/types'
 import { cn } from '@/utils/cn'
 
@@ -54,6 +56,10 @@ export default function MobileMenu({
           </a>
         )
       })}
+      <div className="mt-1 hidden items-center justify-between border-t border-outline-variant/20 pt-3 max-md:flex">
+        <span className="font-mono text-xs text-muted">{languageSwitcherLabel}</span>
+        <LanguageSwitcher onSelect={onNavigate} />
+      </div>
     </nav>
   )
 }
