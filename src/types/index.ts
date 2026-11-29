@@ -15,6 +15,15 @@ export interface ResumeOption {
   href: string
 }
 
+export type Language = 'en' | 'es'
+
+export type Localized<T> = Record<Language, T>
+
+export interface SiteMetadata {
+  title: string
+  description: string
+}
+
 export interface ContactChannel {
   label: string
   handle: string
