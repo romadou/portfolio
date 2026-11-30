@@ -12,16 +12,29 @@ export default function Hero() {
 
   return (
     <Section
-      className="flex min-h-[716px] flex-col items-center justify-center text-center"
+      className="relative flex min-h-[calc(100svh-6rem)] flex-col items-center justify-center py-12 text-center"
       labelledBy={heroTitleId}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[360px] w-[min(680px,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose/10 blur-[110px]"
+      />
       <StatusBadge text={status} />
       <h1
-        className="mb-6 mt-0 flex max-w-4xl flex-col font-heading text-5xl leading-[1.1] font-bold tracking-[-0.02em] text-foreground"
+        className="mb-8 mt-0 flex max-w-4xl flex-col gap-1 font-heading text-4xl leading-[1.06] font-bold tracking-[-0.03em] text-foreground sm:text-6xl lg:text-7xl"
         id={heroTitleId}
       >
-        {titleLines.map((line) => (
-          <span key={line}>{line}</span>
+        {titleLines.map((line, index) => (
+          <span
+            key={line}
+            className={
+              index === titleLines.length - 1
+                ? 'bg-gradient-to-r from-rose-light via-rose to-rose/80 bg-clip-text text-transparent'
+                : undefined
+            }
+          >
+            {line}
+          </span>
         ))}
       </h1>
       <TerminalBox lines={terminalLines} finalText={terminalFinalText} />

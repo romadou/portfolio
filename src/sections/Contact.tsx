@@ -141,16 +141,16 @@ export default function Contact() {
 
   const getFieldClassName = (field: FormField) =>
     cn(
-      'w-full rounded-xs border bg-surface-raised/70 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted/40 transition-colors',
+      'w-full rounded-xl border bg-surface-lowest/75 px-4 py-2.5 text-sm text-foreground placeholder:text-muted/40 transition-colors',
       invalidFields[field]
         ? 'border-error outline-2 outline-offset-4 outline-error focus:border-error'
-        : 'border-outline-variant/30 focus:border-rose/60 focus:outline-none',
+        : 'border-outline-variant/35 focus:border-rose/60 focus:outline-none',
     )
 
   return (
     <Section
       id="contact"
-      className="mt-20 scroll-mt-[72px] border-t border-outline-variant/20 py-20"
+      className="mt-20 scroll-mt-24 border-t border-outline-variant/20 py-20"
       labelledBy={contactTitleId}
     >
       <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
@@ -159,15 +159,18 @@ export default function Contact() {
             <SectionLabel>{label}</SectionLabel>
             <h2
               id={contactTitleId}
-              className="mb-4 mt-0 font-heading text-2xl leading-[1.2] font-semibold text-foreground md:text-[32px] md:tracking-[-0.01em]"
+              className="mb-4 mt-0 font-heading text-2xl leading-[1.15] font-semibold tracking-[-0.02em] text-foreground md:text-4xl"
             >
               {heading}
             </h2>
             <p className="mb-4 mt-0 text-sm leading-relaxed text-muted md:text-base">
               {description}
             </p>
-            <div className="hairline inline-flex items-center gap-2 rounded-xl border border-rose/30 bg-surface-variant/30 px-3 py-1 backdrop-blur-sm">
-              <span className="size-2 shrink-0 animate-pulse rounded-full bg-rose" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-rose/30 bg-surface/70 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md">
+              <span
+                className="size-2 shrink-0 animate-pulse rounded-full bg-rose motion-reduce:animate-none"
+                aria-hidden="true"
+              />
               <span className="font-mono text-xs leading-[1.4] font-medium text-rose">
                 {availability}
               </span>
@@ -181,10 +184,10 @@ export default function Contact() {
                 href={channel.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hairline glow-effect group flex items-center justify-between rounded-sm border border-outline-variant/30 bg-background/50 p-3 no-underline backdrop-blur-md transition-all duration-300 hover:border-rose/50"
+                className="surface-card glow-effect group flex items-center justify-between rounded-2xl p-3.5 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:border-rose/50"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-rose/20 bg-surface-variant/30 text-rose">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-rose/25 bg-rose/10 text-rose">
                     {channel.icon === 'linkedin' ? <ShareIcon /> : <CodeIcon />}
                   </div>
                   <div>
@@ -206,8 +209,8 @@ export default function Contact() {
         </div>
 
         <div className="md:col-span-7 md:pl-12">
-          <div className="hairline rounded-sm border border-outline-variant/30 bg-background/60 p-6 backdrop-blur-md">
-            <h3 className="mb-1 mt-0 font-heading text-xl leading-[1.2] font-semibold text-foreground md:text-2xl md:tracking-[-0.01em]">
+          <div className="surface-card rounded-2xl p-6 sm:p-7">
+            <h3 className="mb-1 mt-0 font-heading text-xl leading-[1.2] font-semibold tracking-[-0.01em] text-foreground md:text-2xl">
               {formHeading}
             </h3>
             <p className="mb-5 mt-0 text-sm text-muted">{formDescription}</p>
@@ -287,7 +290,7 @@ export default function Contact() {
               {warningMessage && (
                 <p
                   role="alert"
-                  className="m-0 flex items-center gap-2 rounded-xs border border-error/40 bg-error/10 px-3 py-2 font-mono text-xs text-error"
+                  className="m-0 flex items-center gap-2 rounded-xl border border-error/40 bg-error/10 px-3.5 py-2.5 font-mono text-xs text-error"
                 >
                   <WarningIcon className="shrink-0" />
                   <span>{warningMessage}</span>
