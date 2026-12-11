@@ -5,9 +5,10 @@ Personal portfolio website for **Rocío Madou**, Senior Full-Stack Engineer. Bui
 ## Features
 
 - **Single-Page Layout:** `Hero`, `About`, and `Contact` sections with smooth anchor navigation and active-section tracking (`useScrollSpy`).
+- **Internationalization (EN/ES):** Zero-dependency, type-safe bilingual content (`Localized<T>`) with automatic browser locale detection, `localStorage` persistence, a `LanguageSwitcher` popover in the navbar and mobile menu, and dynamic `<html lang>`, `<title>`, and `<meta name="description">` syncing.
 - **WebGL Shader Background:** Custom GLSL animated grid background (`ShaderBackground`) that caps device pixel ratio, pauses when the browser tab is hidden, and renders a static frame when `prefers-reduced-motion` is enabled.
 - **Bilingual Resume Downloads:** Direct PDF resume downloads in English and Spanish from the navigation bar.
-- **Contact Form:** Client-side validated contact form with basic spam protection that submits directly to a configurable email API endpoint.
+- **Contact Form & Privacy:** Client-side validated contact form protected by invisible Cloudflare Turnstile (`TurnstileWidget`) with an accessible `PrivacyPolicyModal`, submitting directly to a configurable email API endpoint.
 - **Accessible & Responsive UI:** Semantic landmarks, keyboard-friendly navigation, ARIA labels/states, and responsive Tailwind CSS styling.
 
 ## Tech Stack
@@ -66,24 +67,28 @@ Personal portfolio website for **Rocío Madou**, Senior Full-Stack Engineer. Bui
 │   ├── assets/images/          # Bundled images processed by Vite
 │   ├── components/
 │   │   ├── effects/            # WebGL ShaderBackground and GLSL shaders
-│   │   ├── features/           # Site-specific feature components (TerminalBox, ProfilePhoto, StatusBadge)
+│   │   ├── features/           # Feature components (LanguageSwitcher, PrivacyPolicyModal, ProfilePhoto, StatusBadge, TerminalBox, TurnstileWidget)
 │   │   ├── layout/             # Navbar, MobileMenu, Footer, Section wrapper
 │   │   └── ui/                 # Reusable UI primitives (Button, Icons, SectionLabel, Tag)
 │   ├── config/
-│   │   └── site.ts             # Global site metadata, branding, and resume options
-│   ├── data/                   # Editable content (hero, about, contact, navigation, skills, socials)
-│   ├── hooks/
-│   │   └── useScrollSpy.ts     # Tracks active section while scrolling
+│   │   └── site.ts             # Global site branding, localized UI labels, and resume options
+│   ├── context/                # LanguageContext provider and context value
+│   ├── data/                   # Localized content (about, contact, hero, metadata, navigation, privacy, skills, socials)
+│   ├── hooks/                  # Custom hooks (useLanguage, useScrollSpy)
+│   ├── i18n/
+│   │   └── language.ts         # Browser locale detection and localStorage persistence
 │   ├── sections/               # Page sections (Hero, About, Contact)
 │   ├── types/                  # Shared TypeScript interfaces
 │   ├── utils/                  # Utility helpers (cn)
 │   ├── App.tsx                 # Root page composition
 │   ├── index.css               # Tailwind theme tokens, base styles, and utilities
-│   └── main.tsx                # React entry point
+│   └── main.tsx                # React entry point (wraps App in LanguageProvider)
 ├── .env.example                # Example environment variables
+├── eslint.config.js            # ESLint 10 flat configuration
 ├── index.html                  # HTML shell, SEO/OpenGraph metadata, Google Fonts
 ├── LICENSE                     # MIT License
 ├── package.json                # Dependencies and npm scripts
+├── tsconfig*.json              # TypeScript project references (app and node)
 └── vite.config.ts              # Vite, React Compiler, Tailwind, and `@` path alias config
 ```
 
@@ -95,10 +100,12 @@ The contact form sends a `POST` request to `${VITE_API_URL}/email` with `Content
 {
   "name": "Jane Doe",
   "email": "jane@example.com",
-  "message": "Hello, I would like to connect regarding a role."
+  "message": "Hello, I would like to connect regarding a role.",
+  "turnstileToken": "<cloudflare-turnstile-token>"
 }
 ```
 
+- `turnstileToken` is generated via Cloudflare Turnstile when `VITE_TURNSTILE_SITE_KEY` is configured and should be verified server-side.
 - Any **2xx** response is treated as success.
 - Any **non-2xx** response or network error displays a user-friendly error message.
 - The receiving email service should enable CORS for the portfolio origin and enforce server-side validation, rate limiting, and spam protection.
