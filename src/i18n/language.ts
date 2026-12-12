@@ -1,9 +1,36 @@
 import type { Language } from '@/types'
 
 export const LANGUAGE_STORAGE_KEY = 'rm-portfolio-lang'
+export const LANGUAGE_QUERY_PARAM = 'lang'
 
 export function isSupportedLanguage(value: unknown): value is Language {
   return value === 'en' || value === 'es'
+}
+
+export function getQueryLanguage(): Language | null {
+  if (typeof window === 'undefined') {
+    return null
+  }
+
+  const raw = new URLSearchParams(window.location.search).get(LANGUAGE_QUERY_PARAM)
+  const normalized = raw?.trim().toLowerCase()
+  return isSupportedLanguage(normalized) ? normalized : null
+}
+
+export function syncLanguageQueryParam(language: Language): void {
+  if (typeof window === 'undefined') {
+    return
+  }
+
+  const params = new URLSearchParams(window.location.search)
+  if (!params.has(LANGUAGE_QUERY_PARAM)) {
+    return
+  }
+
+  params.set(LANGUAGE_QUERY_PARAM, language)
+  const nextSearch = params.toString()
+  const nextUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`
+  window.history.replaceState(null, '', nextUrl)
 }
 
 export function detectBrowserLanguage(): Language {
@@ -57,5 +84,5 @@ export function storeLanguage(language: Language): void {
 }
 
 export function resolveInitialLanguage(): Language {
-  return getStoredLanguage() ?? detectBrowserLanguage()
+  return getQueryLanguage() ?? getStoredLanguage() ?? detectBrowserLanguage()
 }
