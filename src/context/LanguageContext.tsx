@@ -27,7 +27,6 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   useEffect(() => {
     const metadata = siteMetadata[language]
     document.documentElement.lang = language
-    document.title = metadata.title
 
     const descriptionMeta = document.querySelector('meta[name="description"]')
     if (descriptionMeta) {
