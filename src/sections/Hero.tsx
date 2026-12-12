@@ -1,12 +1,18 @@
+import { ROUTES } from '@/config/routes'
 import { heroContent, heroTitleId } from '@/data/hero'
 import { useLanguage } from '@/hooks/useLanguage'
+import type { NavigateHandler } from '@/hooks/useNavigation'
 import Button from '@/components/ui/Button'
 import { ArrowForwardIcon } from '@/components/ui/Icons'
 import Section from '@/components/layout/Section'
 import StatusBadge from '@/components/features/StatusBadge'
 import TerminalBox from '@/components/features/TerminalBox'
 
-export default function Hero() {
+interface HeroProps {
+  onNavigate: NavigateHandler
+}
+
+export default function Hero({ onNavigate }: HeroProps) {
   const { language } = useLanguage()
   const { status, titleLines, terminalLines, terminalFinalText, buttonText } = heroContent[language]
 
@@ -39,7 +45,11 @@ export default function Hero() {
       </h1>
       <TerminalBox lines={terminalLines} finalText={terminalFinalText} />
       <div className="mt-8 flex flex-col items-center gap-4 md:flex-row">
-        <Button variant="solid" href="#about">
+        <Button
+          variant="solid"
+          href={ROUTES.about}
+          onClick={(event) => onNavigate(ROUTES.about, event)}
+        >
           {buttonText} <ArrowForwardIcon />
         </Button>
       </div>

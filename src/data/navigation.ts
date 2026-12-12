@@ -1,3 +1,4 @@
+import { ROUTES } from '@/config/routes'
 import type { Localized, NavLink } from '@/types'
 
 export interface NavigationContent {
@@ -8,17 +9,17 @@ export interface NavigationContent {
 export const navigationContent: Localized<NavigationContent> = {
   en: {
     links: [
-      { label: 'About', href: '#about' },
-      { label: 'Projects', href: '#projects', disabled: true },
-      { label: 'Contact', href: '#contact' },
+      { label: 'About', href: ROUTES.about },
+      { label: 'Projects', href: ROUTES.projects, disabled: true },
+      { label: 'Contact', href: ROUTES.contact },
     ],
     resumeLabel: 'CV',
   },
   es: {
     links: [
-      { label: 'Sobre mí', href: '#about' },
-      { label: 'Proyectos', href: '#projects', disabled: true },
-      { label: 'Contacto', href: '#contact' },
+      { label: 'Sobre mí', href: ROUTES.about },
+      { label: 'Proyectos', href: ROUTES.projects, disabled: true },
+      { label: 'Contacto', href: ROUTES.contact },
     ],
     resumeLabel: 'CV',
   },

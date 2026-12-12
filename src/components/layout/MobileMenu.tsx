@@ -1,6 +1,8 @@
+import type { MouseEvent } from 'react'
 import LanguageSwitcher from '@/components/features/LanguageSwitcher'
 import { siteLabels } from '@/config/site'
 import { useLanguage } from '@/hooks/useLanguage'
+import type { NavigateHandler } from '@/hooks/useNavigation'
 import type { NavLink } from '@/types'
 import { cn } from '@/utils/cn'
 
@@ -8,7 +10,8 @@ interface MobileMenuProps {
   links: readonly NavLink[]
   isOpen: boolean
   activeHref: string | null
-  onNavigate: () => void
+  onNavigate: NavigateHandler
+  onCloseMenu: () => void
   ariaLabel: string
 }
 
@@ -17,10 +20,16 @@ export default function MobileMenu({
   isOpen,
   activeHref,
   onNavigate,
+  onCloseMenu,
   ariaLabel,
 }: MobileMenuProps) {
   const { language } = useLanguage()
   const { comingSoonLabel, languageSwitcherLabel } = siteLabels[language]
+
+  const handleLinkClick = (href: string, event: MouseEvent<HTMLAnchorElement>) => {
+    onCloseMenu()
+    onNavigate(href, event)
+  }
 
   return (
     <nav
@@ -57,7 +66,7 @@ export default function MobileMenu({
                 : 'text-muted',
             )}
             href={link.href}
-            onClick={onNavigate}
+            onClick={(event) => handleLinkClick(link.href, event)}
           >
             {link.label}
           </a>
@@ -65,7 +74,7 @@ export default function MobileMenu({
       })}
       <div className="mt-1 hidden items-center justify-between border-t border-outline-variant/25 px-1 pt-3 max-md:flex">
         <span className="font-mono text-xs text-muted">{languageSwitcherLabel}</span>
-        <LanguageSwitcher onSelect={onNavigate} />
+        <LanguageSwitcher onSelect={onCloseMenu} />
       </div>
     </nav>
   )
