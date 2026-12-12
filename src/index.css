@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #131314;
+  --color-surface: #1b1b1c;
+  --color-surface-raised: #2a2a2b;
+  --color-surface-variant: #353436;
+  --color-surface-lowest: #0e0e0f;
+  --color-outline-variant: #524345;
+  --color-foreground: #e5e2e3;
+  --color-muted: #d7c1c3;
+  --color-rose: #ffb2bc;
+  --color-rose-light: #ffd9dd;
+  --color-on-rose: #551e29;
+  --color-rose-soft: rgba(255, 178, 188, 0.2);
+  --color-error: #f87171;
+  --color-line: rgba(255, 178, 188, 0.2);
+  --font-heading: Montserrat, Inter, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+  --animate-blink: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@layer base {
+  :root {
+    font-family: Inter, 'Segoe UI', sans-serif;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  button,
+  a {
+    font: inherit;
+  }
+
+  ::selection {
+    color: #4c1722;
+    background: #c77b86;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #ffb2bc;
+  outline-offset: 4px;
+}
+
+/* Design hairline: 0.5px rose border */
+@utility hairline {
+  border: 0.5px solid var(--color-line);
+}
+
+/* Layered dark glass surface with subtle top edge highlight */
+@utility surface-card {
+  background-color: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-outline-variant) 42%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+/* Design glow-effect: soft rose glow on hover only */
+@utility glow-effect {
+  &:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 24px 0 rgba(255, 178, 188, 0.16);
+  }
+}
