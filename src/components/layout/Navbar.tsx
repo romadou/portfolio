@@ -1,26 +1,41 @@
 import { useEffect, useRef, useState } from 'react'
 import { CloseIcon, MenuIcon } from '@/components/ui/Icons'
 import type { NavLink } from '@/types'
+import { ROUTES } from '@/config/routes'
 import { resumeOptions, siteLabels } from '@/config/site'
 import Button from '@/components/ui/Button'
 import LanguageSwitcher from '@/components/features/LanguageSwitcher'
 import MobileMenu from '@/components/layout/MobileMenu'
 import { useLanguage } from '@/hooks/useLanguage'
+import type { NavigateHandler } from '@/hooks/useNavigation'
 import useScrollSpy from '@/hooks/useScrollSpy'
 
 interface NavbarProps {
   links: readonly NavLink[]
   brand: string
   resumeText: string
+  onNavigate: NavigateHandler
+  onActiveHrefChange?: (activeHref: string | null) => void
+  scrollSpyEnabled?: boolean
 }
 
-export default function Navbar({ links, brand, resumeText }: NavbarProps) {
+export default function Navbar({
+  links,
+  brand,
+  resumeText,
+  onNavigate,
+  onActiveHrefChange,
+  scrollSpyEnabled = true,
+}: NavbarProps) {
   const { language } = useLanguage()
   const { closeMenuLabel, navigationLabel, openMenuLabel, resumeMenuLabel } = siteLabels[language]
   const [menuOpen, setMenuOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const resumeRef = useRef<HTMLDivElement>(null)
-  const activeHref = useScrollSpy(links)
+  const activeHref = useScrollSpy(links, {
+    enabled: scrollSpyEnabled,
+    onActiveChange: onActiveHrefChange,
+  })
   const closeMenu = () => setMenuOpen(false)
 
   useEffect(() => {
@@ -51,8 +66,11 @@ export default function Navbar({ links, brand, resumeText }: NavbarProps) {
       <div className="surface-card pointer-events-auto relative mx-auto flex w-full max-w-5xl items-center justify-between rounded-xl px-4 py-2.5 md:px-6 md:py-2.5">
         <a
           className="whitespace-nowrap font-heading text-2xl leading-[1.2] font-semibold tracking-tighter text-rose no-underline md:text-[32px]"
-          href="#top"
-          onClick={closeMenu}
+          href={ROUTES.home}
+          onClick={(event) => {
+            closeMenu()
+            onNavigate(ROUTES.home, event)
+          }}
         >
           {brand}
         </a>
@@ -60,7 +78,8 @@ export default function Navbar({ links, brand, resumeText }: NavbarProps) {
           links={links}
           isOpen={menuOpen}
           activeHref={activeHref}
-          onNavigate={closeMenu}
+          onNavigate={onNavigate}
+          onCloseMenu={closeMenu}
           ariaLabel={navigationLabel}
         />
         <div className="flex items-center gap-2.5 max-md:ml-auto">
