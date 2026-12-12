@@ -1,7 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { LanguageContext } from '@/context/languageContextValue'
 import { siteMetadata } from '@/data/metadata'
-import { resolveInitialLanguage, storeLanguage } from '@/i18n/language'
+import {
+  resolveInitialLanguage,
+  storeLanguage,
+  syncLanguageQueryParam,
+} from '@/i18n/language'
 import type { Language } from '@/types'
 
 interface LanguageProviderProps {
@@ -14,12 +18,14 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const setLanguage = (next: Language) => {
     setLanguageState(next)
     storeLanguage(next)
+    syncLanguageQueryParam(next)
   }
 
   const toggleLanguage = () => {
     setLanguageState((prev) => {
       const next: Language = prev === 'en' ? 'es' : 'en'
       storeLanguage(next)
+      syncLanguageQueryParam(next)
       return next
     })
   }
