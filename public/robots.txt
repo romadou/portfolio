@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rociomadou.com.ar/sitemap.xml
