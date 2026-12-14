@@ -44,7 +44,7 @@ export default function MobileMenu({
           return (
             <span
               key={link.label}
-              className="cursor-not-allowed text-sm text-muted/45 select-none max-md:py-2.5"
+              className="cursor-not-allowed py-1 text-sm font-medium text-muted/45 select-none max-md:px-3 max-md:py-2.5"
               aria-disabled="true"
               title={comingSoonLabel}
             >
