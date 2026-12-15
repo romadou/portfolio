@@ -9,7 +9,7 @@ import Tag from '@/components/ui/Tag'
 
 export default function About() {
   const { language } = useLanguage()
-  const { label, heading, headingAccent, biography, portraitAlt } = aboutContent[language]
+  const { label, heading, biography, portraitAlt } = aboutContent[language]
 
   return (
     <Section
@@ -28,7 +28,6 @@ export default function About() {
             id={aboutTitleId}
           >
             {heading}
-            <span className="text-rose">{headingAccent}</span>
           </h2>
           <p className="mb-6 mt-0 text-base leading-relaxed text-muted">{biography}</p>
           <ul className="mt-8 flex list-none flex-wrap gap-2.5 p-0" aria-label={skillsLabel[language]}>
