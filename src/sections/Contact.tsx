@@ -166,12 +166,12 @@ export default function Contact() {
             <p className="mb-4 mt-0 text-sm leading-relaxed text-muted md:text-base">
               {description}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-rose/30 bg-surface/70 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 rounded-full border border-outline-variant/55 bg-surface/70 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md">
               <span
                 className="size-2 shrink-0 animate-pulse rounded-full bg-rose motion-reduce:animate-none"
                 aria-hidden="true"
               />
-              <span className="font-mono text-xs leading-[1.4] font-medium text-rose">
+              <span className="font-mono text-xs leading-[1.4] font-medium text-foreground/90">
                 {availability}
               </span>
             </div>
@@ -187,7 +187,7 @@ export default function Contact() {
                 className="surface-card glow-effect group flex items-center justify-between rounded-2xl p-3.5 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:border-rose/50"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-rose/25 bg-rose/10 text-rose">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-outline-variant/50 bg-surface-lowest/70 text-foreground/85 transition-colors duration-300 group-hover:border-rose/40 group-hover:bg-rose/10 group-hover:text-rose">
                     {channel.icon === 'linkedin' ? <ShareIcon /> : <CodeIcon />}
                   </div>
                   <div>
@@ -195,14 +195,14 @@ export default function Contact() {
                       <span className="font-mono text-sm leading-[1.4] font-medium text-foreground transition-colors duration-300 group-hover:text-rose">
                         {channel.label}
                       </span>
-                      <span className="font-mono text-xs font-medium text-rose opacity-80">
+                      <span className="font-mono text-xs font-medium text-muted/80">
                         {channel.handle}
                       </span>
                     </div>
                     <p className="m-0 text-xs text-muted">{channel.description}</p>
                   </div>
                 </div>
-                <ArrowForwardIcon className="shrink-0 text-sm text-rose transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowForwardIcon className="shrink-0 text-sm text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:text-rose" />
               </a>
             ))}
           </div>
@@ -220,7 +220,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor={formFields.name.id}
-                    className="mb-1.5 block font-mono text-xs font-medium text-rose"
+                    className="mb-1.5 block font-mono text-xs font-medium text-muted"
                   >
                     {formFields.name.label}
                   </label>
@@ -242,7 +242,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor={formFields.email.id}
-                    className="mb-1.5 block font-mono text-xs font-medium text-rose"
+                    className="mb-1.5 block font-mono text-xs font-medium text-muted"
                   >
                     {formFields.email.label}
                   </label>
@@ -265,7 +265,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor={formFields.message.id}
-                  className="mb-1.5 block font-mono text-xs font-medium text-rose"
+                  className="mb-1.5 block font-mono text-xs font-medium text-muted"
                 >
                   {formFields.message.label}
                 </label>
