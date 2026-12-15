@@ -31,3 +31,24 @@ export interface ContactChannel {
   href: string
   icon: 'linkedin' | 'github'
 }
+
+export interface ProjectLink {
+  label: string
+  href: string
+  kind: 'github' | 'demo'
+}
+
+export interface Project {
+  id: string
+  name: string
+  tagline: string
+  category: string
+  logo?: string
+  logoAlt?: string
+  status?: string
+  description: string
+  interfacesLabel?: string
+  interfaces: readonly string[]
+  techStack: readonly string[]
+  links?: readonly ProjectLink[]
+}

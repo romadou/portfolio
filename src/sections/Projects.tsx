@@ -1,3 +1,4 @@
+import ProjectCard from '@/components/features/ProjectCard'
 import Section from '@/components/layout/Section'
 import SectionLabel from '@/components/ui/SectionLabel'
 import { projectsContent, projectsTitleId } from '@/data/projects'
@@ -5,7 +6,14 @@ import { useLanguage } from '@/hooks/useLanguage'
 
 export default function Projects() {
   const { language } = useLanguage()
-  const { label, heading, description } = projectsContent[language]
+  const {
+    label,
+    heading,
+    description,
+    interfacesLabel,
+    techStackLabel,
+    projects,
+  } = projectsContent[language]
 
   return (
     <Section
@@ -22,6 +30,17 @@ export default function Projects() {
           {heading}
         </h1>
         <p className="m-0 text-sm leading-relaxed text-muted md:text-base">{description}</p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {projects.map((project) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            interfacesLabel={interfacesLabel}
+            techStackLabel={techStackLabel}
+          />
+        ))}
       </div>
     </Section>
   )
