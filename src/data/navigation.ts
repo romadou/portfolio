@@ -10,7 +10,7 @@ export const navigationContent: Localized<NavigationContent> = {
   en: {
     links: [
       { label: 'About', href: ROUTES.about },
-      { label: 'Projects', href: ROUTES.projects, disabled: true },
+      { label: 'Projects', href: ROUTES.projects },
       { label: 'Contact', href: ROUTES.contact },
     ],
     resumeLabel: 'CV',
@@ -18,7 +18,7 @@ export const navigationContent: Localized<NavigationContent> = {
   es: {
     links: [
       { label: 'Sobre mí', href: ROUTES.about },
-      { label: 'Proyectos', href: ROUTES.projects, disabled: true },
+      { label: 'Proyectos', href: ROUTES.projects },
       { label: 'Contacto', href: ROUTES.contact },
     ],
     resumeLabel: 'CV',

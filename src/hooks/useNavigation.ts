@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
-import { ROUTES, SECTION_ROUTES } from '@/config/routes'
+import { PAGE_ROUTES, ROUTES, SECTION_ROUTES } from '@/config/routes'
 
 const PROGRAMMATIC_SCROLL_FALLBACK_MS = 750
 
@@ -14,6 +14,14 @@ export function normalizePathname(rawPathname: string): string {
 
 export function isValidSectionRoute(pathname: string): boolean {
   return Object.prototype.hasOwnProperty.call(SECTION_ROUTES, pathname)
+}
+
+export function isValidPageRoute(pathname: string): boolean {
+  return PAGE_ROUTES.includes(pathname)
+}
+
+export function isValidRoute(pathname: string): boolean {
+  return isValidSectionRoute(pathname) || isValidPageRoute(pathname)
 }
 
 function resolveRouteFromLocation(): string {
@@ -115,7 +123,16 @@ export default function useNavigation() {
 
   // Perform scrolling after React renders the target route
   useEffect(() => {
-    if (!scrollTrigger || !isValidSectionRoute(scrollTrigger.path)) return
+    if (!scrollTrigger) return
+
+    if (isValidPageRoute(scrollTrigger.path)) {
+      const frameId = requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'auto' })
+      })
+      return () => cancelAnimationFrame(frameId)
+    }
+
+    if (!isValidSectionRoute(scrollTrigger.path)) return
 
     beginProgrammaticScroll()
     const behavior = getScrollBehavior(scrollTrigger.instant)
@@ -138,7 +155,7 @@ export default function useNavigation() {
       pathnameRef.current = nextPath
       setPathname(nextPath)
 
-      if (isValidSectionRoute(nextPath)) {
+      if (isValidRoute(nextPath)) {
         setScrollTrigger((prev) => ({
           path: nextPath,
           instant: false,
@@ -164,7 +181,7 @@ export default function useNavigation() {
       setPathname(normalized)
     }
 
-    if (isValidSectionRoute(normalized)) {
+    if (isValidRoute(normalized)) {
       setScrollTrigger((prev) => ({
         path: normalized,
         instant: false,
@@ -187,7 +204,7 @@ export default function useNavigation() {
 
   return {
     pathname,
-    isNotFound: !isValidSectionRoute(pathname),
+    isNotFound: !isValidRoute(pathname),
     navigate,
     syncPathnameFromScroll,
   }

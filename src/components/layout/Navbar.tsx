@@ -17,6 +17,7 @@ interface NavbarProps {
   onNavigate: NavigateHandler
   onActiveHrefChange?: (activeHref: string | null) => void
   scrollSpyEnabled?: boolean
+  activeHref?: string | null
 }
 
 export default function Navbar({
@@ -26,16 +27,18 @@ export default function Navbar({
   onNavigate,
   onActiveHrefChange,
   scrollSpyEnabled = true,
+  activeHref: activeHrefOverride,
 }: NavbarProps) {
   const { language } = useLanguage()
   const { closeMenuLabel, navigationLabel, openMenuLabel, resumeMenuLabel } = siteLabels[language]
   const [menuOpen, setMenuOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const resumeRef = useRef<HTMLDivElement>(null)
-  const activeHref = useScrollSpy(links, {
+  const scrollSpyHref = useScrollSpy(links, {
     enabled: scrollSpyEnabled,
     onActiveChange: onActiveHrefChange,
   })
+  const activeHref = activeHrefOverride !== undefined ? activeHrefOverride : scrollSpyHref
   const closeMenu = () => setMenuOpen(false)
 
   useEffect(() => {

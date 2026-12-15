@@ -10,3 +10,5 @@ export const SECTION_ROUTES: Record<string, string> = {
   [ROUTES.about]: 'about',
   [ROUTES.contact]: 'contact',
 }
+
+export const PAGE_ROUTES: readonly string[] = [ROUTES.projects]
